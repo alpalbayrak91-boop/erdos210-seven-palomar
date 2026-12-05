@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 210 at seven points: f(7) = 3"
+  description: >-
+    Let f(n) be the least number of ordinary lines (lines through exactly two of
+    the points) determined by n points in the plane, not all on a line. Erdős
+    Problem 210 asks whether f(n) tends to infinity (Motzkin: yes). This project
+    proves f(7) = 3: the Kelly-Moser seven-point configuration has at most three
+    ordinary lines, and every noncollinear seven-point set has at least three.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05B25"]
+
+sources:
+  - title: "On the number of ordinary lines determined by n points"
+    authors:
+      - "L. M. Kelly"
+      - "W. O. J. Moser"
+    id: "Canad. J. Math. 10 (1958), 210-219"
+    type: "article"
+    relationship: "independently-proves"
+    note: >-
+      Gives the seven-point configuration with three ordinary lines and the
+      bound f(n) >= 3n/7, which together give f(7) = 3. The lower bound
+      formalized here is a direct case analysis for at most seven points, not
+      the general Kelly-Moser argument.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "FormalConjectures/ErdosProblems/210.lean in google-deepmind/formal-conjectures"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjectures/ErdosProblems/210.lean"
+    type: "formalization"
+    relationship: "other"
+    note: >-
+      The definition Erdos210.f and the statement of
+      Erdos210.erdos_210.variants.seven are copied verbatim from this file,
+      where the theorem is stated without proof. The lemmas in
+      Erdos210Seven/Basic.lean are copied from it as well.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "FormalConjecturesForMathlib/Geometry/OrdinaryLines.lean and Geometry/2d.lean in google-deepmind/formal-conjectures"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjecturesForMathlib/Geometry/OrdinaryLines.lean"
+    type: "formalization"
+    relationship: "other"
+    note: >-
+      The definition EuclideanGeometry.ordinaryLines and the notation ℝ² are
+      copied verbatim. Erdos210Seven/SylvesterGallai.lean is a copy of
+      OrdinaryLines.lean (the Sylvester-Gallai theorem for ordinaryLines) with
+      the imports adjusted and the definition moved to Erdos210Seven/Defs.lean.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem 210"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/210"
+    type: "web page"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proved: f(7) = 3, where f is defined as in formal-conjectures (an infimum
+    over finite noncollinear subsets of the Euclidean plane). Along the way,
+    every noncollinear set of four, five, six or seven points has at least three
+    ordinary lines. Not formalized here: the general bounds of Kelly-Moser,
+    Csima-Sawyer and Green-Tao.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "Gemini (Google)"]
+      framework: "Claude Code and Google Antigravity"
+      tool_setup: >-
+        AI coding agents chose the proof strategy, wrote the Lean source of
+        Erdos210Seven/Seven.lean and iterated against the Lean compiler, first
+        inside formal-conjectures (Lean v4.33.1); a Claude Code agent then moved
+        the proof to this repository and rebuilt it with Lean v4.37.0-rc1. No
+        human edited the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human asked the agents to work on formal proofs of solved
+        statements in formal-conjectures. The choice of this statement, the
+        proof and the code are the agents'.
+  spend_usd: "not tracked"
+  notes: >-
+    The proof was produced by AI agents and checked by Lean. The human author
+    directed the work and is responsible for this repository, but has not
+    independently reviewed the mathematics line by line.
+
+fidelity:
+  divergences: >-
+    None in the statement: the notation, the definitions and the statement are
+    verbatim from formal-conjectures. Challenge.lean imports Mathlib modules
+    directly instead of FormalConjecturesUtil; the definitions use only Mathlib
+    notions besides ordinaryLines, which is defined in the file.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements were compared textually with formal-conjectures at the commit
+    cited above. lake comparator from the toolchain accepted Solution against
+    Challenge with the Lean, NanoDa and con-ron kernels, and the theorem
+    depends only on propext, Classical.choice and Quot.sound. No human
+    mathematical review has been done.
+
+alignment:
+  namespace: "Erdos210"
+  statements:
+    - source: "Kelly and Moser: f(7) = 3, as stated in formal-conjectures"
+      lean: "Erdos210.erdos_210.variants.seven"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the statement, the definition
+  of ordinary lines and the Sylvester-Gallai theorem; Thomas Bloom's
+  erdosproblems.com.
