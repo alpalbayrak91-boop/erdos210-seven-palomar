@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using the metadata below."
+title: "Erdos Problem 210 at seven points: f(7) = 3"
+type: software
+authors:
+  - family-names: Albayrak
+    given-names: Alp
+    affiliation: "Independent researcher, Istanbul, Turkiye"
+    orcid: "https://orcid.org/0009-0008-9737-4477"
+version: "1.0.0"
+date-released: "2026-12-06"
+license: Apache-2.0
+repository-code: "https://github.com/alpalbayrak91-boop/erdos210-seven-palomar"
+url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000042"
+commit: "dec995a5fa69b0d588d982e4ba577cfa541d3c52"
